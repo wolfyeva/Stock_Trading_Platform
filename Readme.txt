@@ -1,8 +1,12 @@
-﻿柴柴的股票模擬系統~
+柴柴的股票模擬系統
 
-Class: 資工1B
-Student ID: 107502545
-Name: 王均琦
+這是本機教學用的模擬程式。請用虛構的名稱和專用測試密碼，勿使用真實金融帳號或重複使用其他服務的密碼。
+
+將 finalProject-code 的內容放在 Java 專案的 src/finalProject 目錄，保留 controllers、views 和 data 的目錄結構。設定 JavaFX 後，從專案根目錄啟動 finalProject.f1。
+
+首次使用請在登入頁選擇建立帳號。每個新帳號有 1000 單位的模擬餘額，登出時儲存餘額。
+登入驗證資料和餘額只存放於目前使用者家目錄下的 .stock-trading-demo。程式不會讀取或匯入舊版的明文帳號檔。
+請勿提交本機帳號、餘額或測試密碼。
 
 Java版本 : JavaSE-11
 所用套件 ： SceneBuilder, JavaFX, FileI/O, CSS

@@ -1,15 +1,7 @@
-/*
- * Final Project
- * Course: ce1002
- * Name: 王均琦
- * Student ID: 107502545
- */
 package finalProject.controllers;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import finalProject.f1;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -45,7 +37,7 @@ public class SettingController {
 			_Auto.setSelected(true);
 			_Manual.setSelected(false);
 		}
-			
+
 		if(MainController.R1==true)
 			_RSI.setSelected(true);
 		else
@@ -57,12 +49,10 @@ public class SettingController {
 	public void onManual() {
 		a=false;
 	}
-	
-	public void onLogOut() throws UnsupportedEncodingException, IOException {
+
+	public void onLogOut() throws IOException {
 		CreateAccountController.yes=false;
-		FileOutputStream fca = new FileOutputStream(System.getProperty("user.dir")+"\\\\src\\\\finalProject\\\\data\\"+MainController.account+".txt");
-		fca.write(String.valueOf(MainController.money).getBytes("UTF-8"));
-		fca.close();
+		LocalAccounts.saveBalance(MainController.account, MainController.money);
 		f1.primaryStage.setScene(f1.primaryScene); //change scene
 	}
 	public void onReturn() {
@@ -84,19 +74,16 @@ public class SettingController {
 		String openfilepath = openFile.getPath();
 		_Name.setText(openFile.getName());
 		name1=openFile.getName();
-		
+
 	    MainController.s=openfilepath;
 	    MainController.name=name1;
 	    tag=true;
 	}
-	
+
 	public EventHandler<KeyEvent> onKeyPressed = (e)->{ //get input from keyboard
 		if (e.getCode() == KeyCode.E) {
 			try {
 				onLogOut();
-			} catch (UnsupportedEncodingException e1) {
-				// TODO Auto-generated catch block
-				e1.printStackTrace();
 			} catch (IOException e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
@@ -105,6 +92,6 @@ public class SettingController {
 		if (e.getCode() == KeyCode.R) {
 			onReturn();
 		}
-				
+
 	}; //lambda~
 }

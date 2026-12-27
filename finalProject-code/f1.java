@@ -1,9 +1,3 @@
-/*
- * Final Project
- * Course: ce1002
- * Name: 王均琦
- * Student ID: 107502545
- */
 package finalProject;
 
 import java.io.IOException;

@@ -1,15 +1,6 @@
-/*
- * Final Project
- * Course: ce1002
- * Name: 王均琦
- * Student ID: 107502545
- */
 package finalProject.controllers;
 
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
 import finalProject.f1;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -23,7 +14,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 public class LogginController {
-	
+
 	@FXML
 	TextField _Name;
 	@FXML
@@ -33,42 +24,22 @@ public class LogginController {
 	@FXML
 	Label _WrongPassword;
 	public static Scene mainScene;
-	public void onLogIn () throws IOException {
-			FileInputStream fis = null;
-			try {
-				fis = new FileInputStream(System.getProperty("user.dir")+"\\src\\finalProject\\data\\account.txt");
-			} catch (FileNotFoundException e) {e.printStackTrace();} //declare a file input stream under the path
-			byte[] allbytes = null;
-			allbytes = fis.readAllBytes();
-			String content = ""; //template to store content
-			try {content = new String(allbytes, "UTF-8");} catch (UnsupportedEncodingException e) {e.printStackTrace();} //convert from UTF-8 to string
-			String[] contentArr = content.split("\n"); //split the name with the score
-		for(int i=0 ; i<contentArr.length ; i+=2) { //and get the names
-			if(contentArr[i].equals(_Name.getText())) {
-				_NotExist.setVisible(false);
-				_WrongPassword.setVisible(true);
-				if(contentArr[i+1].equals(_Password.getText())) {
-					_WrongPassword.setVisible(false);
-					MainController.account=_Name.getText();
-					FXMLLoader loadder = new FXMLLoader(getClass().getResource("../views/main.fxml")); //get fxml
-				    Parent main = loadder.load(); //load it
-				    mainScene = new Scene(main); //create a scene
-				    MainController mainCtrl = loadder.getController(); //for keyboard input
-				    mainScene.setOnKeyPressed(mainCtrl.onKeyPressed); //for keyboard input
-				    
-				    f1.primaryStage.setScene(mainScene); //change scene
-					break;
-				}
-			}
-			else
-				_NotExist.setVisible(true);
-		}
-		try {
-			fis.close();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} //close it~!
+	public void onLogIn() throws IOException {
+		String name = _Name.getText();
+		boolean exists = LocalAccounts.exists(name);
+		_NotExist.setVisible(!exists);
+		boolean valid = exists && LocalAccounts.matches(name, _Password.getText());
+		_WrongPassword.setVisible(exists && !valid);
+		_Password.clear();
+		if (!valid) return;
+
+		MainController.account = name;
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("../views/main.fxml"));
+		Parent main = loader.load();
+		mainScene = new Scene(main);
+		MainController mainCtrl = loader.getController();
+		mainScene.setOnKeyPressed(mainCtrl.onKeyPressed);
+		f1.primaryStage.setScene(mainScene);
 	}
 	public void onCreateAccount () throws IOException {
 		_Name.clear();
@@ -91,9 +62,4 @@ public class LogginController {
 				e1.printStackTrace();
 			}
 	}; //lambda~
-	@FXML
-    public void initialize() {
-	 _Name.setText("wolfy");
-	 _Password.setText("123");
-    }
 }

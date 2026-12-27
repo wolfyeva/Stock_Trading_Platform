@@ -1,0 +1,4 @@
+/finalProject-code/data/*.txt
+/src/finalProject/data/*.txt
+.stock-trading-demo/
+*.class

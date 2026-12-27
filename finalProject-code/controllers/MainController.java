@@ -1,14 +1,6 @@
-/*
- * Final Project
- * Course: ce1002
- * Name: 王均琦
- * Student ID: 107502545
- */
 package finalProject.controllers;
 
 import java.io.BufferedReader;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -48,7 +40,7 @@ public class MainController {
 	public static String name="0056.csv";
 	int data=100, portion=0, percent=0, loop=0;
 	double position=0, profit=0 ;
-	
+
 	ArrayList<Double> close = new ArrayList<>();
 	ArrayList<Integer> amount = new ArrayList<>();
 	ArrayList<Double> average10 = new ArrayList<>();
@@ -57,19 +49,19 @@ public class MainController {
 	ArrayList<Double> rsi10 = new ArrayList<>();
 	ArrayList<Double> macd12 = new ArrayList<>();
 	ArrayList<Double> macd16 = new ArrayList<>();
-	XYChart.Series<String,Number> series1 = new XYChart.Series<>(); 
-	XYChart.Series<String,Number> series2 = new XYChart.Series<>(); 
+	XYChart.Series<String,Number> series1 = new XYChart.Series<>();
+	XYChart.Series<String,Number> series2 = new XYChart.Series<>();
 	XYChart.Series<String,Number> ave1 = new XYChart.Series<>();
 	XYChart.Series<String,Number> ave2 = new XYChart.Series<>();
 	XYChart.Series<String,Number> rsi1 = new XYChart.Series<>();
 	XYChart.Series<String,Number> rsi2 = new XYChart.Series<>();
 	XYChart.Series<String,Number> ma12 = new XYChart.Series<>();
-	XYChart.Series<String,Number> ma16 = new XYChart.Series<>(); 
-	
+	XYChart.Series<String,Number> ma16 = new XYChart.Series<>();
+
 	Timeline fps = new Timeline(new KeyFrame(Duration.seconds(0.5),(e)-> {
 		onNextClicked();
 	}));
-	
+
 	@FXML
 	    public void initialize() throws IOException {
 		 _Slide.valueProperty().addListener((ChangeListener<? super Number>) new ChangeListener<Object>() {
@@ -88,36 +80,29 @@ public class MainController {
 					_Average.getData().clear();
 					_MACD.getData().clear();
 					for(int i= data-(int)_Slide.getValue(); i<data;i++) {
-						series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i))); 
-						series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i))); 
-						ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i))); 
+						series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i)));
+						series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i)));
+						ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i)));
 						ave2.getData().add(new Data<String, Number>(String.valueOf(i), average30.get(i)));
-						rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i))); 
-						rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i))); 
-						ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i))); 
-						ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i))); 
+						rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i)));
+						rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i)));
+						ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i)));
+						ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i)));
 					}
-					_Chart.getData().add(series1); 
+					_Chart.getData().add(series1);
 					_Amount.getData().add(series2);
 					_Average.getData().add(ave1);
 					_Average.getData().add(ave2);
 					_MACD.getData().add(rsi1);
 				}
 	        });
-		 FileInputStream fis = null;
-			try {
-				fis = new FileInputStream(System.getProperty("user.dir")+"\\src\\finalProject\\data\\"+account+".txt");
-			} catch (FileNotFoundException e) {e.printStackTrace();} //declare a file input stream under the path
-			byte[] allbytes = null;
-			allbytes = fis.readAllBytes();
-			String content = new String(allbytes, "UTF-8");
-		 money=Double.parseDouble(content);
-		 
+		money = LocalAccounts.balance(account);
+
 		 fps.setCycleCount(Timeline.INDEFINITE);
 		 series1.setName("");
 		 series2.setName("");
-		 
-		 BufferedReader csvReader = new BufferedReader (new FileReader(s)); 
+
+		 BufferedReader csvReader = new BufferedReader (new FileReader(s));
 			String Close, Amount, Average10,Average30,RSI5,RSI10,MACD12,MACD16, line;
 			while((line = csvReader.readLine()) != null && loop<=500) {
 				loop++;
@@ -143,33 +128,33 @@ public class MainController {
 			}
 			csvReader.close();
 
-		 
+
 		 for(int i= data-(int)_Slide.getValue(); i<data;i++) {
-			series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i))); 
-			series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i))); 
-			ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i))); 
+			series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i)));
+			series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i)));
+			ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i)));
 			ave2.getData().add(new Data<String, Number>(String.valueOf(i), average30.get(i)));
-			rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i))); 
-			rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i))); 
-			ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i))); 
-			ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i))); 
+			rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i)));
+			rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i)));
+			ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i)));
+			ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i)));
 		 }
-		_Chart.getData().add(series1); 
+		_Chart.getData().add(series1);
 		_Amount.getData().add(series2);
 		_Average.getData().add(ave1);
 		_Average.getData().add(ave2);
 		_MACD.getData().add(rsi1);
 		_Amount.setVisible(true);
 		data++;
-		 
+
 		_Balence.setText(String.format("%.2f",money)+" $");
 		_Position.setText(String.format("%.2f",position)+" $");
 		_Profit.setText((String.format("%.2f",profit)+" $"));
 		_Percent.setText(percent +" %");
 		_Message.setText(name +" is loaded!");
 		SettingController.name1=name;
-		
-		
+
+
 	 }
 	@FXML
 	AreaChart<String, Number> _Chart;
@@ -205,11 +190,11 @@ public class MainController {
 	Button _Next;
 	@FXML
 	Slider _Slide;
-	
+
 	public void onDrag() {
 	}
 	public void onStart() {
-		
+
 		if(_Start.getText().equals("Start")) {
 			fps.play();
 			_Start.setText("Stop");
@@ -245,10 +230,10 @@ public class MainController {
 			_V.setVisible(false);
 		else
 			_Price.setText(Double.toString(close.get(Integer.parseInt(_X.getValueForDisplay(x)))));
-			
+
 	    _Message.setText("" +_X.getValueForDisplay(x) + ",  " +_Y.getValueForDisplay(y));
-	    
-		
+
+
 	}
 	public void onNextClicked(){
 		percent=0;
@@ -265,16 +250,16 @@ public class MainController {
 		_Average.getData().clear();
 		_MACD.getData().clear();
 		for(int i= data-(int)_Slide.getValue(); i<data;i++) {
-			series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i))); 
-			series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i))); 
-			ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i))); 
+			series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i)));
+			series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i)));
+			ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i)));
 			ave2.getData().add(new Data<String, Number>(String.valueOf(i), average30.get(i)));
-			rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i))); 
-			rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i))); 
-			ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i))); 
-			ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i))); 
+			rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i)));
+			rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i)));
+			ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i)));
+			ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i)));
 		}
-		_Chart.getData().add(series1); 
+		_Chart.getData().add(series1);
 		_Amount.getData().add(series2);
 		_Average.getData().add(ave1);
 		_Average.getData().add(ave2);
@@ -282,7 +267,7 @@ public class MainController {
 		//_MACD.getData().addAll(rsi2);
 		_Amount.setVisible(true);
 		data++;
-		
+
 		profit= portion*close.get(data+(int)_Slide.getValue()-1)-position;
 		if(portion>=0)
 			percent=(int) ((profit/position)*100);
@@ -292,14 +277,14 @@ public class MainController {
 		_Position.setText(String.format("%.2f",position)+" $");
 		_Profit.setText((String.format("%.2f",profit)+" $"));
 		_Percent.setText(percent +" %");
-		
-		
-		
+
+
+
 	}
-	
+
 	public void onBuy() {
 		_Message.setText("Buy at :"+ close.get(data+(int)_Slide.getValue()-1));
-		
+
 		money = money - close.get(data+(int)_Slide.getValue()-1);
 		portion++;
 		if(portion==0)
@@ -362,7 +347,7 @@ public class MainController {
 			rsi10.clear();
 			macd12.clear();
 			macd16.clear();
-			BufferedReader csvReader = new BufferedReader (new FileReader(s)); 
+			BufferedReader csvReader = new BufferedReader (new FileReader(s));
 			String Close, Amount, Average10,Average30,RSI5,RSI10,MACD12,MACD16, line;
 			while((line = csvReader.readLine()) != null && loop<=500) {
 				loop++;
@@ -388,18 +373,18 @@ public class MainController {
 			}
 			csvReader.close();
 
-		 
+
 		 for(int i= data-(int)_Slide.getValue(); i<data;i++) {
-			series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i))); 
-			series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i))); 
-			ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i))); 
+			series1.getData().add(new Data<String, Number>(String.valueOf(i), close.get(i)));
+			series2.getData().add(new Data<String, Number>(String.valueOf(i), amount.get(i)));
+			ave1.getData().add(new Data<String, Number>(String.valueOf(i), average10.get(i)));
 			ave2.getData().add(new Data<String, Number>(String.valueOf(i), average30.get(i)));
-			rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i))); 
-			rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i))); 
-			ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i))); 
-			ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i))); 
+			rsi1.getData().add(new Data<String, Number>(String.valueOf(i), rsi5.get(i)));
+			rsi2.getData().add(new Data<String, Number>(String.valueOf(i), rsi10.get(i)));
+			ma12.getData().add(new Data<String, Number>(String.valueOf(i), macd12.get(i)));
+			ma16.getData().add(new Data<String, Number>(String.valueOf(i), macd16.get(i)));
 		 }
-		_Chart.getData().add(series1); 
+		_Chart.getData().add(series1);
 		_Amount.getData().add(series2);
 		_Average.getData().add(ave1);
 		_Average.getData().add(ave2);
