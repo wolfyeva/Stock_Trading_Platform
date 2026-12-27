@@ -39,7 +39,10 @@ final class TradingSession {
     double cash() { return cash; }
     int shares() { return shares; }
     double position() { return shares * averageCost; }
-    double profit() { return shares * (price() - averageCost); }
+    double profit() {
+        double result = shares * (price() - averageCost);
+        return result == 0 ? 0.0 : result;  // Avoid displaying -0.00 on a short at entry.
+    }
     double percent() { return shares == 0 ? 0 : profit() / Math.abs(position()) * 100; }
 
     void buy() { trade(1); }

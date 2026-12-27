@@ -91,6 +91,10 @@ class DesktopFlowIT {
         click("login");
         assertEquals("999.89", label("balance"));
         assertEquals("0", label("units"));
+        click("sell");
+        assertEquals("-1", label("units"));
+        assertEquals("+0.00", label("profit"));
+        assertEquals("+0.00%", label("percent"));
     }
 
     private void snapshot(String name) throws IOException {

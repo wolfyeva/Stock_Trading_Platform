@@ -53,6 +53,20 @@ class MarketDataTest {
     }
 
     @Test
+    void rejectsReorderedOrDuplicateColumnsBeforeReadingPrices() throws IOException {
+        reject(HEADER.replace("Close,Volume", "Volume,Close") + ROW, 1);
+        reject("\n" + HEADER.replace("RSI5", "RSI10") + ROW, 2);
+        reject(HEADER.replace("average10,average30", "average30,average10") + ROW, 1);
+    }
+
+    @Test
+    void acceptsDocumentedEnglishHeaderAndIgnoresCaseAndOuterWhitespace() throws IOException {
+        Path file = Files.writeString(temp.resolve("prices.csv"),
+                " CLOSE ,volume,average10,average30,RSI5,RSI10,MACD1216,Signal\n" + ROW);
+        assertEquals(10, MarketData.load(file).get(0).close());
+    }
+
+    @Test
     void reportsPhysicalLineOfMalformedRowsEvenAfterBlankLines() throws IOException {
         for (String row : List.of("1,2", ROW + ",0", "1,2,3,4,5,6,7,",
                 "1,2,3,x,5,6,7,8", "1,2.5,3,4,5,6,7,8")) {

@@ -106,6 +106,14 @@ class TradingSessionTest {
     }
 
     @Test
+    void aNewShortHasNoLossAtTheEntryPrice() {
+        TradingSession s = session(25.73);
+        s.sell();
+        assertEquals(0.0, s.profit());
+        assertEquals(0.0, s.percent());
+    }
+
+    @Test
     void coveringAShortUsesSignedCostAndAbsoluteCostForReturns() {
         TradingSession s = session(40, 60, 30, 55);
         s.sell();

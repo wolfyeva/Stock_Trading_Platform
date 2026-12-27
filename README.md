@@ -71,7 +71,7 @@ Local profiles live in `~/.stock-trading-demo/` (Windows `%USERPROFILE%\.stock-t
 
 ## CSV format
 
-Choose **Settings → Choose CSV → Return**. Use UTF-8, one header row and eight comma-separated columns in this order. The sample files include a UTF-8 BOM. Empty lines are ignored.
+Choose **Settings → Choose CSV → Return**. Use UTF-8 and the eight column names below in this order. Names are case-insensitive and allow surrounding spaces. The samples use `指標線` for `Signal` and include a UTF-8 BOM. Empty lines are ignored.
 
 ```csv
 Close,Volume,average10,average30,RSI5,RSI10,MACD1216,Signal

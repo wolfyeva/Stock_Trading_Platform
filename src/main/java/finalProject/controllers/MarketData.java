@@ -12,6 +12,10 @@ import java.util.List;
 
 /** Reads the simulator's eight-column, UTF-8 market data format. */
 final class MarketData {
+    private static final String[] HEADER = {
+        "Close", "Volume", "average10", "average30", "RSI5", "RSI10", "MACD1216", "Signal"
+    };
+
     record Bar(double close, long volume, double ma10, double ma30,
                double rsi5, double rsi10, double macd, double signal) {}
 
@@ -44,11 +48,14 @@ final class MarketData {
             if (line == 1 && row.startsWith("\uFEFF")) row = row.substring(1);
             if (row.isBlank()) continue;
             String[] cells = row.split(",", -1);
-            if (cells.length != 8) throw invalid(line, "expected eight columns");
+            if (cells.length != HEADER.length) throw invalid(line, "expected eight columns");
             if (!header) {
-                for (String cell : cells) {
-                    if (cell.chars().noneMatch(Character::isLetter)) {
-                        throw invalid(line, "expected a header with eight column names");
+                for (int i = 0; i < cells.length; i++) {
+                    String name = cells[i].strip();
+                    // The bundled price histories use a Chinese label for Signal.
+                    if (i == HEADER.length - 1 && name.equals("指標線")) continue;
+                    if (!HEADER[i].equalsIgnoreCase(name)) {
+                        throw invalid(line, "expected " + HEADER[i] + " in column " + (i + 1));
                     }
                 }
                 header = true;

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.security.GeneralSecurityException;
@@ -77,10 +78,21 @@ final class LocalAccounts {
 
     static double balance(String name) throws IOException {
         Path path = profile(name).resolve("balance");
-        return Files.exists(path) ? Double.parseDouble(Files.readString(path)) : 1000.0;
+        try {
+            return checkedBalance(Double.parseDouble(Files.readString(path)));
+        } catch (NoSuchFileException firstLogin) {
+            return 1000.0;
+        } catch (NumberFormatException invalid) {
+            throw new IOException("Invalid saved balance.", invalid);
+        }
+    }
+
+    private static double checkedBalance(double balance) throws IOException {
+        if (!Double.isFinite(balance)) throw new IOException("Balance must be finite.");
+        return balance;
     }
 
     static void saveBalance(String name, double balance) throws IOException {
-        Files.writeString(profile(name).resolve("balance"), Double.toString(balance));
+        Files.writeString(profile(name).resolve("balance"), Double.toString(checkedBalance(balance)));
     }
 }

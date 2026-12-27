@@ -113,4 +113,25 @@ class LocalAccountsTest {
             return paths.filter(Files::isDirectory).toArray(Path[]::new);
         }
     }
+
+    @Test
+    void malformedBalanceIsReportedAsAnIoErrorWithoutResettingIt() throws IOException {
+        assertTrue(LocalAccounts.register("demo", password));
+        Path file = profileDirectories()[0].resolve("balance");
+        for (String value : new String[] {"", "not a number", "NaN", "Infinity", "-Infinity"}) {
+            Files.writeString(file, value);
+            assertThrows(IOException.class, () -> LocalAccounts.balance("demo"));
+            assertEquals(value, Files.readString(file));
+        }
+    }
+
+    @Test
+    void nonFiniteBalanceCannotOverwriteTheLastSavedBalance() throws IOException {
+        assertTrue(LocalAccounts.register("demo", password));
+        LocalAccounts.saveBalance("demo", -12.25);
+        for (double value : new double[] {Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}) {
+            assertThrows(IOException.class, () -> LocalAccounts.saveBalance("demo", value));
+            assertEquals(-12.25, LocalAccounts.balance("demo"));
+        }
+    }
 }
