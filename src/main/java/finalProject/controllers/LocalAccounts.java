@@ -15,7 +15,6 @@ import javax.crypto.spec.PBEKeySpec;
 
 /** Local simulation profiles. Never write account data to the source tree. */
 final class LocalAccounts {
-    private static final Path ROOT = Path.of(System.getProperty("user.home"), ".stock-trading-demo");
     private static final int ITERATIONS = 600_000;
     private static final int SALT_LENGTH = 16;
 
@@ -27,7 +26,10 @@ final class LocalAccounts {
             byte[] id = MessageDigest.getInstance("SHA-256").digest(name.getBytes(StandardCharsets.UTF_8));
             StringBuilder key = new StringBuilder();
             for (byte b : id) key.append(String.format("%02x", b));
-            return ROOT.resolve(key.toString());
+            String override = System.getProperty("stock.demo.home");
+            Path root = override == null ? Path.of(System.getProperty("user.home"), ".stock-trading-demo")
+                                         : Path.of(override);
+            return root.resolve(key.toString());
         } catch (GeneralSecurityException e) {
             throw new IOException(e);
         }

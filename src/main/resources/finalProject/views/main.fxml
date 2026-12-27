@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.chart.*?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalProject.controllers.MainController" fx:id="dashboard" styleClass="dashboard" spacing="18">
+  <HBox alignment="CENTER_LEFT" spacing="12">
+    <ImageView fitWidth="30" fitHeight="30" preserveRatio="true">
+        <image><Image url="@image/Shiba.gif"/></image>
+      </ImageView>
+      <Label text="Stock Trading Platform" styleClass="brand"/>
+    <Label text="SIMULATION" styleClass="badge"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Label fx:id="filename" text="0056.csv" styleClass="source" maxWidth="210"/>
+    <Label fx:id="step" styleClass="muted"/>
+    <Button fx:id="settings" onAction="#settings" text="Settings">
+      <graphic><ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+        <image><Image url="@image/setting.gif"/></image>
+      </ImageView></graphic>
+    </Button>
+  </HBox>
+  <HBox spacing="16" VBox.vgrow="ALWAYS">
+    <VBox styleClass="card" spacing="11" prefWidth="227" minWidth="215" maxWidth="227">
+      <Label text="Current close" styleClass="muted"/>
+      <Label fx:id="quote" styleClass="quote"/>
+      <HBox spacing="10">
+        <Button fx:id="buy" text="Buy" onAction="#buy" styleClass="buy" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="95"/>
+        <Button fx:id="sell" text="Sell" onAction="#sell" styleClass="sell" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="95"/>
+      </HBox>
+      <Label fx:id="status" text="One share per order" styleClass="muted"/>
+      <Separator/>
+      <Label text="Portfolio" styleClass="subhead"/>
+      <HBox><Label text="Cash" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="balance"/></HBox>
+      <HBox><Label text="Shares" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="units"/></HBox>
+      <HBox><Label text="Cost" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="position"/></HBox>
+      <HBox><Label text="Open P/L" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="profit"/></HBox>
+      <HBox><Label text="Return" styleClass="muted"/><Region HBox.hgrow="ALWAYS"/><Label fx:id="percent"/></HBox>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Separator/>
+      <Label text="Chart window" styleClass="subhead"/>
+      <Slider fx:id="zoom" min="5" max="80" value="40" blockIncrement="1"/>
+      <Label fx:id="range" styleClass="muted"/>
+      <Button fx:id="next" maxWidth="Infinity" text="Next" styleClass="primary" onAction="#advance"/>
+      <Button fx:id="play" maxWidth="Infinity" text="Start" styleClass="primary" visible="false" onAction="#togglePlay"/>
+    </VBox>
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" minWidth="0" spacing="7">
+      <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="Price" styleClass="subhead"/>
+        <Label text="●  Close" styleClass="gold"/>
+        <Label text="●  MA 10" styleClass="blue"/>
+        <Label text="●  MA 30" styleClass="purple"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="hover" styleClass="muted"/>
+      </HBox>
+      <LineChart fx:id="prices" legendVisible="false" animated="false" createSymbols="false" alternativeRowFillVisible="false"
+                 verticalGridLinesVisible="false" onMouseMoved="#inspect" onMouseExited="#resetHover"
+                 minHeight="130" prefHeight="225" VBox.vgrow="ALWAYS">
+        <xAxis><NumberAxis fx:id="priceX" autoRanging="false" minorTickVisible="false" tickMarkVisible="false"/></xAxis>
+        <yAxis><NumberAxis forceZeroInRange="false" prefWidth="52" minorTickVisible="false" tickMarkVisible="false"/></yAxis>
+      </LineChart>
+      <Label text="Volume (millions)" styleClass="subhead"/>
+      <BarChart fx:id="volume" legendVisible="false" animated="false" barGap="0" categoryGap="3" alternativeRowFillVisible="false"
+                minHeight="65" prefHeight="86" verticalGridLinesVisible="false">
+        <xAxis><CategoryAxis tickLabelsVisible="false" tickMarkVisible="false" prefHeight="1"/></xAxis>
+        <yAxis><NumberAxis prefWidth="52" minorTickVisible="false" tickMarkVisible="false"/></yAxis>
+      </BarChart>
+      <VBox fx:id="rsiPanel" spacing="5" minHeight="88">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+          <Label text="RSI" styleClass="subhead"/>
+          <Label text="●  5" styleClass="gold"/>
+          <Label text="●  10" styleClass="blue"/>
+        </HBox>
+        <LineChart fx:id="rsi" legendVisible="false" animated="false" createSymbols="false" alternativeRowFillVisible="false"
+                   minHeight="65" prefHeight="105" verticalGridLinesVisible="false">
+          <xAxis><NumberAxis fx:id="rsiX" autoRanging="false" tickLabelsVisible="false" tickMarkVisible="false" minorTickVisible="false" prefHeight="1"/></xAxis>
+          <yAxis><NumberAxis autoRanging="false" lowerBound="0" upperBound="100" tickUnit="50" prefWidth="52" minorTickVisible="false" tickMarkVisible="false"/></yAxis>
+        </LineChart>
+      </VBox>
+    </VBox>
+  </HBox>
+</VBox>

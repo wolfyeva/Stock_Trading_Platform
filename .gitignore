@@ -1,4 +1,15 @@
-/finalProject-code/data/*.txt
-/src/finalProject/data/*.txt
-.stock-trading-demo/
+/target/
 *.class
+*.log
+/.idea/
+*.iml
+/.classpath
+/.project
+/.settings/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Demo profiles and older account/balance exports
+.stock-trading-demo/
+**/data/*.txt

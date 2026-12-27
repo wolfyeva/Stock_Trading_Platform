@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalProject.controllers.LoginController">
+  <VBox styleClass="form" maxWidth="430" maxHeight="-Infinity" spacing="13">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+      <ImageView fitWidth="30" fitHeight="30" preserveRatio="true">
+        <image><Image url="@image/Shiba.gif"/></image>
+      </ImageView>
+      <Label text="Stock Trading Platform" styleClass="brand"/>
+    </HBox>
+    <Separator/>
+    <Label text="Log in to the simulator" styleClass="heading"/>
+    <Label text="Use a local demo profile to replay historical prices." styleClass="muted"/>
+    <Label text="Account name"/>
+    <TextField fx:id="username" promptText="Demo name"/>
+    <Label text="Password"/>
+    <PasswordField fx:id="password" promptText="Use a demo-only password"/>
+    <Label fx:id="error" styleClass="error" wrapText="true"/>
+    <Button fx:id="login" defaultButton="true" maxWidth="Infinity" text="Log In" onAction="#onLogIn" styleClass="primary"/>
+    <Button fx:id="create" maxWidth="Infinity" text="Create Account" onAction="#onCreateAccount"/>
+  </VBox>
+</StackPane>

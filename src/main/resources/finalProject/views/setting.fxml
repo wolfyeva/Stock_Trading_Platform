@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalProject.controllers.SettingController" onKeyPressed="#onKeys">
+  <fx:define><ToggleGroup fx:id="mode"/></fx:define>
+  <VBox styleClass="form" maxWidth="490" maxHeight="-Infinity" spacing="17">
+    <Label styleClass="heading" text="Replay settings"/>
+    <Label text="Market data" styleClass="subhead"/>
+    <HBox alignment="CENTER_LEFT" spacing="15">
+      <Label fx:id="dataName" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+      <Button text="Choose CSV" onAction="#onChooseFile"/>
+    </HBox>
+    <Separator/>
+    <Label text="Advance mode" styleClass="subhead"/>
+    <HBox spacing="30">
+      <RadioButton fx:id="manual" text="Manual" toggleGroup="$mode"/>
+      <RadioButton fx:id="auto" text="Auto (0.5 s)" toggleGroup="$mode"/>
+    </HBox>
+    <CheckBox fx:id="showRsi" text="Show RSI chart"/>
+    <Separator/>
+    <Label text="Logging out saves your cash balance only. Open positions and playback progress end with this session." styleClass="muted" wrapText="true"/>
+    <Label fx:id="error" styleClass="error" wrapText="true"/>
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+      <Button fx:id="logout" text="Log Out" onAction="#onLogOut"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Button fx:id="apply" text="Return" onAction="#onReturn" defaultButton="true" styleClass="primary"/>
+    </HBox>
+  </VBox>
+</StackPane>

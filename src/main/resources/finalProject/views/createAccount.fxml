@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalProject.controllers.CreateAccountController">
+  <VBox styleClass="form" maxWidth="430" maxHeight="-Infinity" spacing="13">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+      <ImageView fitWidth="30" fitHeight="30" preserveRatio="true">
+        <image><Image url="@image/Shiba.gif"/></image>
+      </ImageView>
+      <Label text="Stock Trading Platform" styleClass="brand"/>
+    </HBox>
+    <Separator/>
+    <Label text="Create a local account" styleClass="heading"/>
+    <Label text="Start with 1,000.00 in simulated cash." styleClass="muted"/>
+    <Label text="Account name"/>
+    <TextField fx:id="username" promptText="Demo name"/>
+    <Label text="Password"/>
+    <PasswordField fx:id="password" promptText="Use a demo-only password"/>
+    <Label text="Confirm password"/>
+    <PasswordField fx:id="confirm" promptText="Repeat the password"/>
+    <Label fx:id="error" styleClass="error" wrapText="true"/>
+    <Button fx:id="register" defaultButton="true" maxWidth="Infinity" text="Register" onAction="#onRegister" styleClass="primary"/>
+    <Button fx:id="back" maxWidth="Infinity" text="Back to login" onAction="#onReturn"/>
+  </VBox>
+</StackPane>

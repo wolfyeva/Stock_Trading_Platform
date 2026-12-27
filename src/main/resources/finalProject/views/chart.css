@@ -1,0 +1,59 @@
+.root {
+    -fx-base: #172331;
+    -fx-background-color: #0c141f;
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-accent: #ffc25b;
+    -fx-focus-color: #ffcf79;
+    -fx-faint-focus-color: transparent;
+}
+.label, .radio-button, .check-box { -fx-text-fill: #edf3fa; }
+.brand, .subhead, .source { -fx-font-weight: bold; }
+.brand { -fx-font-size: 18px; }
+.heading { -fx-font-weight: bold; -fx-font-size: 22px; }
+.muted { -fx-text-fill: #a7bacd; -fx-font-size: 13px; }
+.error { -fx-text-fill: #ff9487; -fx-font-size: 13px; }
+.dashboard { -fx-padding: 20px 24px 24px; }
+.form, .card {
+    -fx-border-color: #2a394b;
+    -fx-background-color: #131f2e;
+    -fx-border-radius: 13px;
+    -fx-background-radius: 13px;
+    -fx-padding: 20px;
+}
+.form { -fx-padding: 28px 32px; }
+.text-field { -fx-background-color: #0c141f; -fx-padding: 10px 12px; -fx-background-radius: 6px; -fx-text-fill: white; }
+.text-field:focused, .button:focused { -fx-effect: dropshadow(gaussian, #efb459, 3, 0.5, 0, 0); }
+.button {
+    -fx-background-color: #26394e;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #f3f6fc;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 17px;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-opacity: 0.86; }
+.button:pressed { -fx-opacity: 0.7; }
+.primary { -fx-background-color: #ffc25b; -fx-text-fill: #191d29; }
+.buy { -fx-background-color: #56dac3; -fx-text-fill: #0f2730; }
+.sell { -fx-background-color: #ff9487; -fx-text-fill: #351e25; }
+.badge { -fx-padding: 4 9; -fx-background-color: #463827; -fx-background-radius: 5; -fx-font-size: 11px; -fx-font-weight: bold; }
+.gold, .badge, .quote { -fx-text-fill: #ffc25b; }
+.blue { -fx-text-fill: #67bbff; }
+.purple { -fx-text-fill: #c49afa; }
+.quote { -fx-font-size: 33px; -fx-font-weight: bold; }
+.separator .line { -fx-border-color: #304155 transparent transparent transparent; -fx-border-width: 1 0 0 0; }
+.slider .track { -fx-background-color: #344960; -fx-pref-height: 5px; }
+.slider .thumb { -fx-background-color: #ffc25b; }
+.chart { -fx-padding: 0; }
+.chart-content { -fx-padding: 3px 4px 3px 0; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-horizontal-grid-lines, .chart-horizontal-zero-line { -fx-stroke: #304155; }
+.chart-vertical-zero-line { -fx-stroke: transparent; }
+.axis { -fx-tick-label-fill: #9bafc6; -fx-tick-label-font-size: 11px; }
+.chart-series-line { -fx-stroke-width: 2px; }
+.default-color0.chart-series-line { -fx-stroke: #ffc25b; -fx-stroke-width: 2.6px; }
+.default-color1.chart-series-line { -fx-stroke: #67bbff; }
+.default-color2.chart-series-line { -fx-stroke: #c49afa; }
+.chart-bar { -fx-bar-fill: #4785b6; -fx-background-color: #4785b6; }
+#prices { -fx-cursor: crosshair; }
